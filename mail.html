@@ -1,0 +1,214 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="color-scheme" content="light dark">
+  <meta name="supported-color-schemes" content="light dark">
+  <title>Security Awareness Alert</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+
+  <style type="text/css">
+    /* FORCE DARK MODE CONSISTENCY */
+    :root {
+      color-scheme: light dark;
+      supported-color-schemes: light dark;
+    }
+    
+    /* Reset styles */
+    body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+    table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+    img { -ms-interpolation-mode: bicubic; border: 0; outline: none; text-decoration: none; }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #05070d !important; /* Force Dark */
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #eaeaea;
+    }
+
+    /* Glass Container Style */
+    .glass-container {
+      background-color: #0b0f1f;
+      border: 1px solid #1a1f3a;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0, 255, 195, 0.05);
+    }
+
+    /* Mobile Responsive */
+    @media screen and (max-width: 600px) {
+      .container { width: 100% !important; }
+      .content-padding { padding: 20px !important; }
+      .data-row { display: block !important; width: 100% !important; margin-bottom: 10px; }
+    }
+  </style>
+</head>
+
+<body style="margin: 0; padding: 0; background-color: #05070d; word-spacing:normal;">
+
+  <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #05070d; background-image: linear-gradient(#05070d, #05070d);">
+    <tr>
+      <td align="center" style="padding: 40px 10px;">
+        
+        <table border="0" cellpadding="0" cellspacing="0" width="600" class="container glass-container" style="background-color: #0b0f1f; border: 1px solid #2a2f55; border-radius: 12px; max-width: 600px;">
+          
+          <tr>
+            <td align="center" style="padding: 30px 30px 20px 30px; border-bottom: 1px solid #1a1f3a;">
+              <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                <tr>
+                  <td align="left">
+                    <span style="font-family: 'Courier New', monospace; font-size: 20px; font-weight: bold; color: #ffffff;">
+                      <span style="color: #00ffc3;">&lt;GFG/&gt;</span> ITER
+                    </span>
+                  </td>
+                  <td align="right">
+                    <span style="background-color: rgba(0, 255, 195, 0.1); border: 1px solid #00ffc3; color: #00ffc3; padding: 4px 10px; border-radius: 4px; font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px;">
+                      Simulated Alert
+                    </span>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="content-padding" style="padding: 30px;">
+              
+              <h1 style="color: #ffffff; font-size: 24px; margin: 0 0 20px 0; font-family: 'Arial', sans-serif;">
+                Dear <span style="color: #00ffc3;">{{ $json.Name }}</span>,
+              </h1>
+
+              <p style="color: #cfd6e4; font-size: 16px; line-height: 1.6; margin-bottom: 20px;">
+                We are writing to inform you of a <strong>simulated security breach</strong> identified during your recent registration for the Cybersecurity Awareness Workshop.
+              </p>
+
+              <p style="color: #cfd6e4; font-size: 16px; line-height: 1.6; margin-bottom: 25px;">
+                At the time of form submission, the following information associated with your device and network was captured instantly:
+              </p>
+
+              <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #060816; border: 1px solid #2a2f55; border-radius: 8px; margin-bottom: 25px;">
+                <tr>
+                  <td style="padding: 20px;">
+                    <p style="font-family: 'Courier New', monospace; color: #8a92a6; font-size: 12px; margin: 0 0 15px 0; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #2a2f55; padding-bottom: 10px;">
+                      // CAPTURED_SESSION_DATA
+                    </p>
+                    
+                    <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                      <tr>
+                        <td valign="top" width="50%" class="data-row" style="padding-right: 10px;">
+                          <div style="margin-bottom: 8px; font-family: 'Courier New', monospace; font-size: 13px;">
+                            <span style="color: #00ffc3;">&gt; Name:</span> <span style="color: #fff;">{{ $json.Name }}</span>
+                          </div>
+                          <div style="margin-bottom: 8px; font-family: 'Courier New', monospace; font-size: 13px;">
+                            <span style="color: #00ffc3;">&gt; Email:</span> <span style="color: #fff;">{{ $json.Mail }}</span>
+                          </div>
+                          <div style="margin-bottom: 8px; font-family: 'Courier New', monospace; font-size: 13px;">
+                            <span style="color: #00ffc3;">&gt; Reg No:</span> <span style="color: #fff;">{{ $json.RegistrationNo }}</span>
+                          </div>
+                          <div style="margin-bottom: 8px; font-family: 'Courier New', monospace; font-size: 13px;">
+                            <span style="color: #00ffc3;">&gt; Year:</span> <span style="color: #fff;">{{ $json.AcademicYear }}</span>
+                          </div>
+                          <div style="margin-bottom: 8px; font-family: 'Courier New', monospace; font-size: 13px;">
+                            <span style="color: #00ffc3;">&gt; IP:</span> <span style="color: #fff;">{{ $json.IP }}</span>
+                          </div>
+                          <div style="margin-bottom: 8px; font-family: 'Courier New', monospace; font-size: 13px;">
+                            <span style="color: #00ffc3;">&gt; City:</span> <span style="color: #fff;">{{ $json.City }}</span>
+                          </div>
+                          <div style="margin-bottom: 8px; font-family: 'Courier New', monospace; font-size: 13px;">
+                            <span style="color: #00ffc3;">&gt; State:</span> <span style="color: #fff;">{{ $json.Region }}</span>
+                          </div>
+                          <div style="margin-bottom: 8px; font-family: 'Courier New', monospace; font-size: 13px;">
+                            <span style="color: #00ffc3;">&gt; Country:</span> <span style="color: #fff;">{{ $json.Country }}</span>
+                          </div>
+                        </td>
+                        
+                        <td valign="top" width="50%" class="data-row">
+                          
+                          <div style="margin-bottom: 8px; font-family: 'Courier New', monospace; font-size: 13px;">
+                            <span style="color: #00ffc3;">&gt; OS:</span> <span style="color: #fff;">{{ $json.platform }}</span>
+                          </div>
+                          <div style="margin-bottom: 8px; font-family: 'Courier New', monospace; font-size: 13px;">
+                            <span style="color: #00ffc3;">&gt; Coordinates:</span> <span style="color: #fff;">{{ $json.Loc }}</span>
+                          </div>
+                          <div style="margin-bottom: 8px; font-family: 'Courier New', monospace; font-size: 13px;">
+                            <span style="color: #00ffc3;">&gt; Org:</span> <span style="color: #fff;">{{ $json.Org }}</span>
+                          </div>
+                          <div style="margin-bottom: 8px; font-family: 'Courier New', monospace; font-size: 13px;">
+                            <span style="color: #00ffc3;">&gt; Postal:</span> <span style="color: #fff;">{{ $json.Postal }}</span>
+                          </div>
+                          <div style="margin-bottom: 8px; font-family: 'Courier New', monospace; font-size: 13px;">
+                            <span style="color: #00ffc3;">&gt; Timezone:</span> <span style="color: #fff;">{{ $json.Timezone }}</span>
+                          </div>
+                          <div style="margin-bottom: 8px; font-family: 'Courier New', monospace; font-size: 13px;">
+                            <span style="color: #00ffc3;">&gt; Time:</span> <span style="color: #fff;">{{ $('Webhook').item.json.body.timestamp }}</span>
+                          </div>
+                          <div style="font-family: 'Courier New', monospace; font-size: 13px; line-height: 1.4;">
+                            <span style="color: #00ffc3;">&gt; User-Agent:</span><br>
+                            <span style="color: #8a92a6; font-size: 11px;">{{ $('Webhook').item.json.headers['user-agent'] }}</span>
+                          </div>
+                        </td>
+                      </tr>
+                      
+                    </table>
+
+                  </td>
+                </tr>
+              </table>
+              <p style="color: #cfd6e4; font-size: 15px; line-height: 1.6; margin-bottom: 25px;">
+                This level of visibility is not the result of advanced hacking techniques. <strong>It is the result of routine online behavior.</strong>
+              </p>
+
+              <hr style="border: 0; border-top: 1px solid #1a1f3a; margin: 30px 0;" />
+
+              <h3 style="color: #ffffff; font-size: 18px; margin-bottom: 15px;">Why This Matters</h3>
+              <p style="color: #b0b8c8; font-size: 14px; line-height: 1.6; margin-bottom: 20px;">
+                Modern cyber attacks rarely start with code. They start with exposed information and human trust. Data that appears harmless can be enough to profile individuals, impersonate institutions, and execute targeted attacks.
+              </p>
+
+              <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: rgba(255, 77, 77, 0.1); border-left: 4px solid #ff4d4d; border-radius: 4px;">
+                <tr>
+                  <td style="padding: 15px;">
+                    <p style="color: #ff9999; font-size: 14px; margin: 0; font-weight: bold;">
+                      ⚠ This Was a Demonstration
+                    </p>
+                    <p style="color: #cfd6e4; font-size: 14px; margin: 5px 0 0 0; line-height: 1.5;">
+                      A real attacker would not alert you. Cybersecurity today is not optional. Awareness is the first line of defense.
+                    </p>
+                  </td>
+                </tr>
+              </table>
+
+              <br />
+
+              <h3 style="color: #ffffff; font-size: 18px; margin-bottom: 10px;">Learn Before It’s Too Late</h3>
+              <p style="color: #b0b8c8; font-size: 14px; line-height: 1.6; margin-bottom: 25px;">
+                Through GeeksforGeeks (GFG), we aim to equip students with the ability to recognize threats and protect themselves in a hostile cyber environment.
+              </p>
+
+            </td>
+          </tr>
+
+          <tr>
+            <td align="center" style="background-color: #080b18; padding: 20px; border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; border-top: 1px solid #1a1f3a;">
+              <p style="color: #ffffff; font-size: 14px; margin: 0 0 5px 0; font-weight: bold;">
+                Regards, Team GeeksforGeeks ITER
+              </p>
+              <p style="color: #00ffc3; font-size: 12px; margin: 0 0 20px 0; text-transform: uppercase; letter-spacing: 1px;">
+                Cybersecurity Awareness Initiative
+              </p>
+              
+              <p style="color: #4b5563; font-size: 11px; line-height: 1.4; margin: 0; max-width: 400px;">
+                <strong>Disclaimer:</strong> This email is part of an authorized educational demonstration. No personal data has been misused or shared outside of this direct communication.
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>

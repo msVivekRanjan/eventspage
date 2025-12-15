@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cybersecurity Workshop | GFG ITER</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #00ffc3;
+      --secondary: #00b8ff;
+      --bg-dark: #05070d;
+      --glass-bg: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --text-main: #eaeaea;
+      --text-muted: #8a92a6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* =========================================
+       LIQUID BACKGROUND ANIMATION
+       ========================================= */
+    .liquid-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .blob {
+      position: absolute;
+      filter: blur(80px);
+      opacity: 0.6;
+      border-radius: 50%;
+      animation: float 10s infinite ease-in-out alternate;
+    }
+
+    .blob:nth-child(1) {
+      top: -10%;
+      left: -10%;
+      width: 500px;
+      height: 500px;
+      background: var(--primary);
+      animation-duration: 12s;
+    }
+
+    .blob:nth-child(2) {
+      bottom: -10%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: var(--secondary);
+      animation-duration: 15s;
+    }
+
+    .blob:nth-child(3) {
+      top: 40%;
+      left: 40%;
+      width: 300px;
+      height: 300px;
+      background: #7000ff;
+      animation-duration: 8s;
+    }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, 50px) scale(1.1); }
+    }
+
+    /* =========================================
+       GLASSMORPHISM UTILITIES
+       ========================================= */
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    /* =========================================
+       NAVBAR
+       ========================================= */
+    nav {
+      padding: 20px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(5px);
+    }
+
+    .logo {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .nav-socials a {
+      color: var(--text-main);
+      font-size: 1.2rem;
+      margin-left: 20px;
+      transition: color 0.3s;
+    }
+
+    .nav-socials a:hover {
+      color: var(--primary);
+    }
+
+    /* =========================================
+       MAIN LAYOUT
+       ========================================= */
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    /* LEFT CONTENT */
+    .hero-content h1 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 3.5rem;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      background: linear-gradient(90deg, #fff, var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-content p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .badges {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: rgba(0, 255, 195, 0.1);
+      border: 1px solid rgba(0, 255, 195, 0.3);
+      color: var(--primary);
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .info-list h3 {
+      font-family: 'Rajdhani', sans-serif;
+      color: #fff;
+      margin-bottom: 15px;
+      font-size: 1.4rem;
+    }
+
+    .info-list ul {
+      list-style: none;
+    }
+
+    .info-list li {
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #d1d5db;
+    }
+
+    .info-list li i {
+      color: var(--primary);
+    }
+
+    /* RIGHT CONTENT (FORM) */
+    .form-wrapper {
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative shine on card */
+    .form-wrapper::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+      transition: 0.5s;
+      pointer-events: none;
+    }
+
+    .form-wrapper:hover::before {
+      left: 100%;
+      transition: 0.7s;
+    }
+
+    .form-header {
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .form-header h2 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 2rem;
+      color: #fff;
+    }
+
+    /* Form Elements */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .input-glass {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      padding: 12px 15px;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    .input-glass:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 15px rgba(0, 255, 195, 0.2);
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    textarea.input-glass {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    /* Radio & Checkbox Styling */
+    .radio-group {
+      display: flex;
+      gap: 15px;
+    }
+
+    .custom-option {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: #d1d5db;
+    }
+
+    input[type="radio"], input[type="checkbox"] {
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    /* Button */
+    .btn-submit {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #000;
+      font-weight: 700;
+      font-size: 1rem;
+      font-family: 'Rajdhani', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: 10px;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0, 255, 195, 0.3);
+    }
+
+    .btn-submit:active {
+      transform: translateY(0);
+    }
+
+    /* Success State */
+    .success-message {
+      display: none;
+      text-align: center;
+      padding: 40px 0;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .success-icon {
+      font-size: 4rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+      text-shadow: 0 0 20px rgba(0, 255, 195, 0.5);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================
+       FOOTER
+       ========================================= */
+    footer {
+      border-top: 1px solid var(--glass-border);
+      background: rgba(0,0,0,0.4);
+      padding: 30px;
+      text-align: center;
+      margin-top: 60px;
+      backdrop-filter: blur(5px);
+    }
+
+    footer p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    /* =========================================
+       RESPONSIVE
+       ========================================= */
+    @media (max-width: 900px) {
+      .container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      
+      .blob {
+        opacity: 0.4; 
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="liquid-bg">
+    <div class="blob"></div>
+    <div class="blob"></div>
+    <div class="blob"></div>
+  </div>
+
+  <nav>
+    <div class="logo">
+      <i class="fa-solid fa-shield-halved" style="color: var(--primary); margin-right: 8px;"></i>
+      GFG <span>ITER</span>
+    </div>
+    <div class="nav-socials">
+      <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#"><i class="fa-brands fa-discord"></i></a>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <div class="hero-content">
+      <div class="badges">
+        <div class="badge"><i class="fa-regular fa-calendar"></i> 17–19 Dec</div>
+        <div class="badge"><i class="fa-solid fa-signal"></i> Online</div>
+      </div>
+
+      <h1>Defense Against the <br>Dark Web Arts.</h1>
+      <p>
+        Join the GeeksforGeeks Campus Body ITER for a 3-day immersive workshop. 
+        Learn to think like a hacker to defend like a pro. From SQL Injection to Social Engineering, we cover the real-world threats.
+      </p>
+
+      <div class="info-list">
+        <h3>Workshop Modules</h3>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> <span>Threat Landscapes & Attack Vectors</span></li>
+          <li><i class="fa-solid fa-check"></i> <span>Hands-on Network Security Basics</span></li>
+          <li><i class="fa-solid fa-check"></i> <span>Password Cracking & Defense Strategies</span></li>
+          <li><i class="fa-solid fa-check"></i> <span>Live Q&A with Security Experts</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="glass-panel form-wrapper">
+      
+      <div id="formContainer">
+        <div class="form-header">
+          <h2>Secure Your Spot</h2>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">Limited seats available for the live session.</p>
+        </div>
+
+        <form id="registrationForm">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" name="name" class="input-glass" placeholder="John Doe" required />
+          </div>
+
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" name="email" class="input-glass" placeholder="student@iter.ac.in" required />
+          </div>
+
+          <div class="form-group">
+            <label>Registration Number *</label>
+            <input type="text" name="regno" class="input-glass" placeholder="22410..." required />
+          </div>
+
+          <div class="form-group">
+            <label>Current Year *</label>
+            <div class="radio-group">
+              <label class="custom-option">
+                <input type="radio" name="year" value="First" required /> 1st
+              </label>
+              <label class="custom-option">
+                <input type="radio" name="year" value="Second" /> 2nd
+              </label>
+              <label class="custom-option">
+                <input type="radio" name="year" value="Third" /> 3rd
+              </label>
+              <label class="custom-option">
+                <input type="radio" name="year" value="Fourth" /> 4th
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Prior Experience (Optional)</label>
+            <textarea name="experience" class="input-glass" placeholder="Any tools you've used? (Kali, Wireshark, etc.)"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="custom-option">
+              <input type="checkbox" name="availability" required />
+              I commit to attending all 3 days (17–19 Dec, 7–9 PM)
+            </label>
+          </div>
+
+          <button type="submit" class="btn-submit">
+            Initialize Registration <i class="fa-solid fa-arrow-right" style="margin-left:8px"></i>
+          </button>
+        </form>
+      </div>
+
+      <div class="success-message" id="successMessage">
+        <div class="success-icon">
+          <i class="fa-regular fa-circle-check"></i>
+        </div>
+        <h2 style="color: #fff; margin-bottom: 10px;">Access Granted</h2>
+        <p style="color: var(--text-muted);">
+          Your registration has been encrypted and saved.<br>
+          Check your email for the mission briefing.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 GeeksforGeeks Campus Body ITER. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Code of Conduct</a>
+      <a href="#">Contact Support</a>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById("registrationForm");
+    const formContainer = document.getElementById("formContainer"); // Wrapper to hide
+    const successMessage = document.getElementById("successMessage");
+    const submitBtn = document.querySelector(".btn-submit");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      // UI Loading State
+      const originalBtnText = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Processing...';
+      submitBtn.style.opacity = "0.7";
+      submitBtn.disabled = true;
+
+      try {
+        // 1. Get IP
+        const ipRes = await fetch("https://api.ipify.org?format=json");
+        const ipData = await ipRes.json();
+
+        // 2. Prepare Data
+        const formData = new FormData(form);
+        const payload = Object.fromEntries(formData.entries());
+        payload.ip = ipData.ip;
+        payload.timestamp = new Date().toISOString();
+
+        // 3. Send to Webhook
+        await fetch("https://vvkrs1.app.n8n.cloud/webhook-test/capture-ip", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        // 4. Show Success
+        form.style.display = "none";
+        document.querySelector(".form-header").style.display = "none";
+        successMessage.style.display = "block";
+
+      } catch (err) {
+        alert("Connection interrupted. Please try again.");
+        console.error(err);
+        
+        // Reset Button on failure
+        submitBtn.innerHTML = originalBtnText;
+        submitBtn.style.opacity = "1";
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+
+</body>
+</html>
